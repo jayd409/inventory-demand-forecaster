@@ -2,13 +2,13 @@ import pandas as pd
 import numpy as np
 
 def forecast_sku(series, span=4, ahead=8):
-    """EWMA forecast for a single SKU's weekly demand."""
+    """EWMA level plus recent trend, projected `ahead` weeks (no random noise)."""
     if len(series) < 2:
         return [series.iloc[0]] * ahead
     ewma = series.ewm(span=span, adjust=False).mean()
     last = float(ewma.iloc[-1])
     slope = (ewma.iloc[-1] - ewma.iloc[max(0, len(ewma)-4)]) / min(4, len(ewma))
-    return [round(max(0, last + slope*i + np.random.normal(0, last*0.05)), 0) for i in range(1, ahead+1)]
+    return [round(max(0, last + slope * i), 0) for i in range(1, ahead + 1)]
 
 def reorder_report(df):
     """Generate reorder recommendations based on stock coverage."""

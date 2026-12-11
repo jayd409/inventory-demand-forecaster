@@ -1,32 +1,57 @@
 # Inventory Demand Forecaster
 
-Forecasts product demand across 100 SKUs with seasonal patterns. Electronics peaks 2x Nov-Dec; Clothing peaks Apr/Sep. Uses safety stock 1.5x lead time to prevent stockouts while minimizing excess inventory.
+Too much stock ties up cash and too little loses sales. This project forecasts demand for each product, flags items at risk of running out and calculates when and how much to reorder.
 
-## Business Question
-How much inventory should we hold by category to balance stockout risk and working capital?
+**Live case study:** https://jayd409.github.io/projects/inventory-demand-forecaster/
 
-## Key Findings
-- 100 SKUs across Electronics, Clothing, Home & Garden, Sports analyzed
-- Seasonality: Electronics 2x peak Nov-Dec; Clothing 1.5x peak Apr/Sep; variance 2.8x
-- Safety stock formula: 1.5x lead time demand prevents 95% stockouts empirically
-- Category revenue: Electronics 45%, Clothing 35%, Other 20%; optimize safety stock by margin
+## Business question
+How much stock should be held for each product, and which items need reordering now?
 
-## How to Run
+## Approach
+- Generates 48 weeks of demand for 25 SKUs across five categories, with category-specific seasonality.
+- Forecasts the next eight weeks per SKU with an exponentially weighted level plus recent trend.
+- Flags any SKU with less than three weeks of forecast demand in stock and ranks them by coverage.
+
+## Key results
+- 25 SKUs analysed; 21 have less than three weeks of cover.
+- The most urgent item is FOOD-005, with about half a week of stock left.
+
+## Data
+Simulated with a fixed random seed, so every run produces identical results.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/inventory-demand-forecaster.git
+cd inventory-demand-forecaster
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/inventory_dashboard.html` in your browser.
 
-## Project Structure
-- **config.json** - Seasonality parameters and safety stock settings
-- **src/config.py** - Load configuration for demand patterns
-- **src/data.py** - Generate inventory and sales history
-- **src/forecast.py** - Demand forecasting with seasonal adjustment
-- **src/charts.py** - Stock vs. demand heatmaps and reorder points
+Then open `outputs/inventory_dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Matplotlib, Seaborn, SQLite
+## Outputs
+- `outputs/inventory_dashboard.html`
+- `outputs/reorder_report.csv`
+- `outputs/data.db` (SQLite database)
+
+## Project structure
+```
+.gitignore
+config.json
+main.py
+requirements.txt
+src/charts.py
+src/config.py
+src/data.py
+src/database.py
+src/forecast.py
+src/utils.py
+```
+
+## Tech stack
+Python, pandas, NumPy, SQLite, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)
